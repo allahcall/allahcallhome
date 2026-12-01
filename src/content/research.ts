@@ -11,7 +11,7 @@ import type { Page } from "./types";
  * at /research/[slug]. Papers without one link straight to their DOI.
  */
 
-export type Topic = "god" | "modern" | "quran" | "society";
+export type Topic = "god" | "modern" | "quran" | "fiqh" | "society";
 
 export type Paper = {
   slug: string;
@@ -57,6 +57,12 @@ export const topics: { id: Topic; label: string; title: string; lede: string }[]
     label: "Qur'an and Sunnah",
     title: "Qur'an, prophets and scholarship",
     lede: "Lessons from short surahs, the stories of the prophets, comparative scripture and the Islamic sciences.",
+  },
+  {
+    id: "fiqh",
+    label: "Islamic jurisprudence",
+    title: "Understanding fiqh",
+    lede: "How do scholars work out the rulings Muslims follow in daily life? Explore the sources of fiqh, the scholars who recorded it and its relationship to Roman law.",
   },
   {
     id: "society",
@@ -1092,11 +1098,11 @@ export const researchPage: Page = {
   slug: "articles",
   title: "Articles",
   description:
-    "Articles and research papers on God, belief, the Qur'an and society, with accessible summaries and links to the full papers.",
+    "Articles and research papers on God, belief, the Qur'an, Islamic jurisprudence and society, with accessible summaries and links to the full papers.",
   hero: {
     label: "Library",
     title: "Articles",
-    lede: "Explore articles and research papers on God, belief, the Qur'an and life in modern society, organised by topic.",
+    lede: "Explore articles and research papers on God, belief, the Qur'an, Islamic jurisprudence and life in modern society, organised by topic.",
   },
   blocks: [
     {

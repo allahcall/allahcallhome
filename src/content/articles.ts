@@ -37,7 +37,7 @@ export type Article = {
 export const articlesDir = path.join(process.cwd(), "src/content/articles");
 const publicDir = path.join(process.cwd(), "public");
 
-const topicIds: Topic[] = ["god", "modern", "quran", "society"];
+const topicIds: Topic[] = ["god", "modern", "quran", "fiqh", "society"];
 const fields = new Set(["title", "topic", "date", "summary", "authors", "pdf", "draft", "language"]);
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const defaultAuthor = "Muhammad Harris Suhaib";

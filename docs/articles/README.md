@@ -54,7 +54,7 @@ More text, with **bold**, *italics* and [a link](https://example.com).
 | Field     | Needed | What it takes |
 | --------- | ------ | ------------- |
 | `title`   | yes    | Up to 120 characters. |
-| `topic`   | yes    | `god`, `modern`, `quran` or `society`. Picks the section on /research. |
+| `topic`   | yes    | `god`, `modern`, `quran`, `fiqh` or `society`. Picks the section on /articles. |
 | `date`    | yes    | `YYYY-MM-DD`. Newest articles are listed first. |
 | `summary` | yes    | Up to 320 characters. |
 | `authors` | no     | One name or a list. Defaults to Muhammad Harris Suhaib. |
