@@ -9,7 +9,7 @@ export const legalPages: Page[] = [
     hero: {
       label: "Legal",
       title: "Privacy policy",
-      lede: "How AllahCall handles the information you share with us. Last updated 1 November 2026.",
+      lede: "How AllahCall handles the information you share with us. Last updated 2 December 2026.",
     },
     blocks: [
       {
@@ -28,6 +28,7 @@ export const legalPages: Page[] = [
           "Contact form: your name, email address, the topic you pick and your message.",
           "Volunteer form: your name, email address, phone number if you give one, the role you are interested in and your message.",
           "Event updates: your email address, and your name if you give one.",
+          "Ask AllahCall sends your question, recent conversation and relevant public library passages through Vercel AI Gateway to the model provider to generate a reply. Please leave out names, contact details and sensitive personal information.",
           "WhatsApp and email: if you message us directly, we receive your phone number or email address, your name as you have set it, and what you write.",
           "You do not need an account to use this site. Neither we nor the services below set cookies.",
         ],
@@ -59,6 +60,7 @@ export const legalPages: Page[] = [
         title: "No longer than we need it",
         body: [
           "We keep messages for as long as we need them to respond and follow up. We keep your email on the event updates list until you ask us to remove it.",
+          "The chat runs without an account. The site keeps the visible conversation in the current page’s memory and does not maintain a chat transcript database. Vercel and the model provider process requests under their own data policies.",
           "Our team works from Pakistan and the United States, and the services above may store data in other countries, so your information may be handled outside the country you live in.",
         ],
       },

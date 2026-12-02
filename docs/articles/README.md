@@ -98,3 +98,22 @@ the file is fixed, so a mistake never reaches visitors.
 Open a pull request rather than committing straight to `main`: Vercel builds a
 preview of the PR, so you can read the article as it will look before it goes
 live.
+
+## How new documents reach Ask AllahCall
+
+Publish an article in the editor as usual. The next successful production build
+replaces the chatbot’s library with the current published pages, research
+summaries and article bodies. Corrections and withdrawals take effect at the
+same point. A draft article stays out of the library. A local PDF attached to a
+published article is indexed one page at a time.
+
+To publish a standalone document, add a PDF with selectable text, a Word
+document (.docx), a Markdown file or a plain text file directly inside
+`public/documents/`. Give it a descriptive filename, since visitors see that
+name in citations. Everything in this folder is publicly downloadable. Remove
+the file to withdraw it from the next deployment.
+
+For a scan, use OCR first or paste its text into an article. For a paper hosted
+elsewhere, publish the text you want the assistant to use in the article body.
+An external link alone supplies no full text. Visitor conversations do not enter
+the library and no model retraining is needed.

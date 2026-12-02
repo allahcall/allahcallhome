@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 export type SearchDoc = { id: number; url: string; page: string; section: string; text: string };
 
 // Fields that hold markup choices, links or alt text rather than words a reader sees.
-const skip = new Set(["type", "tone", "cols", "variant", "form", "href", "src", "alt", "date", "amazon"]);
+const skip = new Set(["type", "tone", "cols", "variant", "form", "href", "src", "alt", "id", "amazon"]);
 
 function words(value: unknown, out: string[] = []): string[] {
   if (typeof value === "string") out.push(value);
@@ -19,7 +19,7 @@ function words(value: unknown, out: string[] = []): string[] {
 }
 
 function sections(page: Page, url: string): Omit<SearchDoc, "id">[] {
-  const hero = { url, page: page.title, section: "", text: [page.hero.title, page.hero.lede ?? page.description].join(" ") };
+  const hero = { url, page: page.title, section: "", text: [page.hero.title, page.hero.label, page.hero.lede ?? page.description, ...(page.hero.overview ?? [])].filter(Boolean).join(" ") };
   return [
     hero,
     ...page.blocks.map((block: Block) => {
@@ -35,7 +35,7 @@ function plain(md: string) {
     .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/\[\^[^\]]+\]:?/g, " ")
-    .replace(/[*_`>#|~-]+/g, " ")
+    .replace(/[*_`>#|~]+/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -59,7 +59,7 @@ export function searchDocs(): SearchDoc[] {
     home,
     ...pages.flatMap((p) => sections(p, `/${p.slug}`)),
     ...summarized.flatMap((p) => sections(paperPage({ ...p, summary: p.summary! }), paperPath(p))),
-    ...articles.flatMap((a) => articleSections(a.title, a.summary, a.body, articlePath(a))),
+    ...articles.flatMap((a) => articleSections(a.title, `${a.summary} By ${a.authors.join(", ")}. ${a.date}.`, a.body, articlePath(a))),
   ]
     .filter((d) => d.section || d.text.trim())
     .map((d, id) => ({ id, ...d }));
