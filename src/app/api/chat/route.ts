@@ -53,7 +53,11 @@ function isMessage(value: unknown, index: number): value is ChatMessage {
 
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
-  if (origin && origin !== new URL(request.url).origin) return json({ error: "Use the chat on this website." }, 403);
+  // Next can construct request.url with an internal hostname behind a proxy.
+  const visitorOrigin = origin ? URL.parse(origin) : null;
+  if (origin && (!visitorOrigin || !["https:", "http:"].includes(visitorOrigin.protocol) || visitorOrigin.host !== request.headers.get("host"))) {
+    return json({ error: "Use the chat on this website." }, 403);
+  }
   if (request.headers.get("content-type")?.split(";")[0] !== "application/json") return json({ error: "Send JSON." }, 415);
   let body;
   try {
