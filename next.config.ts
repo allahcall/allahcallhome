@@ -51,7 +51,10 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Articles are read from disk (src/content/articles.ts). Ship them with any
   // route rendered on demand, such as a 404 under /research.
-  outputFileTracingIncludes: { "/**": ["./src/content/articles/*.md"] },
+  outputFileTracingIncludes: {
+    "/**": ["./src/content/articles/*.md"],
+    "/api/chat": ["./build/chat-library.json"],
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

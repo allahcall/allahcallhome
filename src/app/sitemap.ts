@@ -10,6 +10,7 @@ const key = new Set(["islam", "new-muslims", "accept-islam-now", "shahada", "cou
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: site.url, changeFrequency: "weekly", priority: 1 },
+    { url: `${site.url}/ask`, changeFrequency: "monthly", priority: 0.8 },
     ...pages.map((p) => ({
       url: `${site.url}/${p.slug}`,
       changeFrequency: p.slug === "events" ? ("weekly" as const) : ("monthly" as const),

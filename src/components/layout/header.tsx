@@ -25,6 +25,9 @@ export function Header() {
         <Link href="/contact" className="ml-auto text-[14.5px] font-semibold text-green lg:hidden">
           Contact
         </Link>
+        <Link href="/ask" aria-label="Ask AllahCall" className="inline-flex min-h-10 items-center rounded-xl bg-green-tint px-3 text-sm font-semibold text-green hover:underline">
+          Ask
+        </Link>
         <Search />
         {/* The wrapper carries the breakpoint: the button's own inline-flex would override `hidden`. */}
         <div className="hidden lg:block">

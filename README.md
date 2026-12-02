@@ -37,3 +37,23 @@ npm run build && npm start
 - **Testimonies** (`testimonies-of-new-muslims`, `our-work`) came from the old site. Their stock portraits were removed; confirm the stories are real people before launch, and only add a photo the person has agreed to share.
 - **Events** with dates in the past move to "Past events" automatically. Add new dated events in `src/content/pages/about.ts`.
 - **Statistics** (50,000+ reached, 5,000+ new Muslims, and so on) are carried over from the old site.
+
+## Ask AllahCall
+
+The site-wide **Ask** link opens `/ask`. Each build prepares a fresh passage
+library from published content and documents. For each question, the server
+uses recent turns to form a search query, retrieves relevant passages and sends
+them with the question to the model. Answers cite numbered library passages
+and distinguish general Islamic guidance. The browser keeps the conversation
+in page memory. The application does not save chat transcripts.
+
+The default model is `google/gemini-2.5-flash-lite` through Vercel AI Gateway.
+Vercel deployments use project OIDC. For local generation, set the server-only
+`AI_GATEWAY_API_KEY` in `.env.local`. Override the model with `CHAT_MODEL`.
+Generation uses the Vercel team's available AI Gateway credits. When the
+provider is unavailable, visitors see matching library excerpts. The chat
+route also bounds message length, context and requests per function instance.
+
+Run `npm run dev` or `npm run build` to generate the library. To refresh a
+running development instance after editing documents, restart it.
+See [publishing documents](docs/articles/README.md#how-new-documents-reach-ask-allahcall).
